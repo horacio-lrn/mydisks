@@ -26,13 +26,6 @@ jobs:
       - name: Build
         run: gradle clean build --no-daemon
 
-      - name: DIAG list ItemGroup classes in Fabric jars
-        if: always()
-        run: |
-          find /home/runner/.gradle -name '*.jar' 2>/dev/null | grep -i 'fabric' | while read j; do
-            unzip -l "$j" 2>/dev/null | grep -i 'itemgroup\|ItemGroupBuilder' | sed "s|^|$(basename $j): |"
-          done | head -60
-
       - name: Upload MyDisks jar
         uses: actions/upload-artifact@v4
         with:
