@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "mydisks",
+  "version": "${version}",
+  "name": "MyDisks",
+  "description": "Custom music discs loaded from folders with a disc.json file.",
+  "authors": [
+    "horacio-lrn"
+  ],
+  "license": "CC0-1.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.mydisks.MyDisks"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.11.6",
+    "fabric-api": "*",
+    "minecraft": "1.16.x",
+    "java": ">=8"
+  }
+}
