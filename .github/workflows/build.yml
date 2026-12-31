@@ -26,14 +26,6 @@ jobs:
       - name: Build
         run: gradle clean build --no-daemon
 
-      - name: DIAG print fabric-api mod id
-        if: always()
-        run: |
-          for j in $(find /home/runner/.gradle -name 'fabric-api-0.42*.jar' 2>/dev/null); do
-            echo "== $j"
-            unzip -p "$j" fabric.mod.json 2>/dev/null | head -20
-          done
-
       - name: Upload MyDisks jar
         uses: actions/upload-artifact@v4
         with:
