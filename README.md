@@ -5,7 +5,8 @@ Cada disco se define con una carpeta, un archivo `disc.json`, un audio `.ogg` y,
 
 ## Instalación
 
-1. Instala Fabric Loader 0.11.6 o superior para Minecraft 1.16.5 y la Fabric API 0.42.0+1.16.
+1. Instala Fabric Loader 0.11.6 o superior para Minecraft 1.16.5.
+   **La Fabric API 0.42.0+1.16 también es obligatoria.** Sin ella el juego no arranca: aparecerá el error `Mod 'MyDisks' requires any version of fabric-api, which is missing`.
 2. Descarga `MyDisks-1.0.0.jar` desde la página de Releases de este repositorio.
 3. Copia el JAR a `.minecraft/mods/`.
 4. Inicia Minecraft una vez. El mod crea automáticamente las carpetas necesarias.
@@ -18,7 +19,9 @@ Los discos se leen de:
 .minecraft/config/mydisks/discs/<nombre-de-la-carpeta>/
 ```
 
-Dentro de cada carpeta van estos archivos:
+Crea la carpeta del disco **antes** de iniciar el juego. Los discos se leen solo al arrancar: si añades o cambias uno, tienes que cerrar Minecraft y volver a abrirlo.
+
+Dentro de cada carpeta van estos archivos. Los nombres deben coincidir exactamente, incluidas las mayúsculas y la extensión:
 
 ```
 disc.json      (obligatorio)
@@ -77,6 +80,23 @@ Si un audio no es un OGG válido, la carpeta del disco se omite por completo.
 No edites la carpeta `MyDisks Generated`: se borra y se vuelve a crear en cada inicio.
 
 Los discos aparecen en la pestaña **MyDisks** del inventario creativo y se pueden colocar en las jukeboxes vanilla.
+
+## Solución de problemas
+
+**El disco no aparece en el juego.** Abre `logs/latest.log` y busca las líneas de MyDisks:
+
+| Mensaje en el log | Qué hacer |
+|-------------------|-----------|
+| `Skipping <carpeta>: no disc.json found` | El archivo no se llama exactamente `disc.json`. En Windows es muy común que se llame `disc.json.txt` o `prueba.json`. Activa **Vista > Mostrar > Extensiones de nombre de archivo** en el Explorador y renómbralo. |
+| `Skipping <id>: sound file '<archivo>' is missing or is not a valid OGG file` | El campo `sound` de `disc.json` no coincide con el nombre del archivo de audio, o el archivo no es un OGG real. Renómbralo o cambia el campo. |
+| `Skipping <carpeta>: invalid disc.json` | El JSON tiene un error de sintaxis, por ejemplo una coma de más o unas comillas mal cerradas. |
+| `Disc <id>: cover '<archivo>' is not a valid PNG` | La portada no cumple los requisitos. El disco se registra igualmente, con textura por defecto. |
+| `Registered disc '<id>'` | Correcto: el disco está registrado. Búscalo en la pestaña **MyDisks** del inventario creativo. |
+
+**Comprobaciones rápidas:**
+- ¿Has reiniciado Minecraft después de crear o cambiar el disco?
+- ¿La carpeta del disco está directamente dentro de `config/mydisks/discs/`?
+- ¿`disc.json` y el audio están dentro de esa carpeta, no en una subcarpeta?
 
 ## Compilación
 
