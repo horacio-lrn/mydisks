@@ -144,7 +144,7 @@ public final class DiscLoader {
         MusicDiscItem item = Registry.register(
                 Registry.ITEM,
                 identifier,
-                new MusicDiscItem(comparator, sound,
+                new CustomDiscItem(comparator, sound,
                         new Item.Settings().maxCount(1).group(MyDisks.DISC_GROUP)));
 
         String title = data.title != null ? data.title : data.id;
