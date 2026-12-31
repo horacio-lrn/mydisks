@@ -12,6 +12,9 @@
   "entrypoints": {
     "main": [
       "com.mydisks.MyDisks"
+    ],
+    "client": [
+      "com.mydisks.client.MyDisksClient"
     ]
   },
   "depends": {
