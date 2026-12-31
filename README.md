@@ -66,6 +66,17 @@ Ejemplo de `disc.json`:
 - Tamaño **potencia de dos** entre **16 y 256 píxeles**: 16×16, 32×32, 64×64, 128×128 o 256×256.
 - **Recomendado: 16×16** o 32×32, que es el estilo de textura de los objetos de Minecraft.
 - Se admiten píxeles transparentes (canal alfa).
+- **Lo que importa es el tamaño en píxeles.** La resolución en ppi (72, 300, etc.) no afecta.
+
+**Cómo crearla en Photoshop:**
+1. **Archivo > Nuevo**: ancho y alto iguales, por ejemplo 16 px y 16 px.
+2. Dibuja la portada. Si partes de una imagen grande, usa **Imagen > Tamaño de imagen**, desmarca "Restringir proporciones" si hace falta, pon el mismo valor en ancho y alto y elige **Remuestreo: Vecino más próximo** para mantener los píxeles nítidos.
+3. **Archivo > Guardar como** y elige formato **PNG** (no JPG).
+
+**Errores habituales:**
+- Tamaño no cuadrado (por ejemplo 16×20) o no potencia de dos (por ejemplo 24×24 o 500×500).
+- Tamaño mayor de 256 px (por ejemplo 512×512).
+- Archivo con extensión `.png` que en realidad es un JPG. Vuelve a guardarlo como PNG.
 
 Si una portada no cumple estos requisitos, el mod avisa en el log (`logs/latest.log`) y usa la textura por defecto.
 Si un audio no es un OGG válido, la carpeta del disco se omite por completo.
