@@ -1,12 +1,10 @@
 package com.mydisks;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupBuilder;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.item.Items;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.Identifier;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -22,10 +20,13 @@ public class MyDisks implements ModInitializer {
             .resolve(MOD_ID)
             .resolve("discs");
 
-    public static final ItemGroup DISC_GROUP = FabricItemGroupBuilder
-            .create(new Identifier(MOD_ID, "discs"))
-            .icon(() -> new ItemStack(Items.MUSIC_DISC_CAT))
-            .build();
+    /** Creative inventory tab that holds every custom disc. */
+    public static final ItemGroup DISC_GROUP = new ItemGroup(MOD_ID + ".discs") {
+        @Override
+        public ItemStack createIcon() {
+            return new ItemStack(Items.MUSIC_DISC_CAT);
+        }
+    };
 
     @Override
     public void onInitialize() {
