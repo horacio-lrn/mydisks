@@ -31,7 +31,6 @@ public class MyDisks implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("MyDisks starting, scanning {}", DISCS_DIR);
-        DefaultDiscs.extractMissing(DISCS_DIR);
         DiscLoader.loadAll(DISCS_DIR);
         LOGGER.info("MyDisks registered {} custom disc(s)", DiscLoader.getLoaded().size());
     }
