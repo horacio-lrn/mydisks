@@ -37,6 +37,7 @@ public final class ResourcePackGenerator {
     private static final int PACK_FORMAT_1_16 = 6;
     private static final String FALLBACK_TEXTURE = "minecraft:item/music_disc_cat";
     private static final String GROUP_KEY = "itemGroup." + MOD_ID + ".discs";
+    private static boolean askedThisSession = false;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private ResourcePackGenerator() {
@@ -54,9 +55,16 @@ public final class ResourcePackGenerator {
         }
         Boolean choice = PackConfig.readEnabled();
         if (choice == null) {
+            // Client start can run again after a resource reload, so ask at most once per game session.
+            if (askedThisSession) {
+                return;
+            }
+            askedThisSession = true;
             client.openScreen(new ConfirmScreen(
                     yes -> {
+                        LOGGER.info("MyDisks resource pack prompt answered: {}", yes);
                         PackConfig.writeEnabled(yes);
+                        client.openScreen(null);
                         if (yes) {
                             enable(client);
                         } else {
