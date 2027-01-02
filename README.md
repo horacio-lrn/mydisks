@@ -83,7 +83,7 @@ Si un audio no es un OGG válido, la carpeta del disco se omite por completo.
 
 ## Qué hace el mod al arrancar
 
-1. Si no existe, crea el disco predeterminado `noemtreuenaldiari` en `config/mydisks/discs/`. Si la carpeta ya existe, no se toca; si la borras, se vuelve a crear al arrancar.
+1. Si no existen, crea los discos predeterminados `noemtreuenaldiari` y `mebegutelcervell` en `config/mydisks/discs/`. Si una carpeta ya existe, no se toca; si la borras, se vuelve a crear al arrancar.
 2. Lee todas las carpetas de `config/mydisks/discs/` y valida cada `disc.json`.
 3. Registra un disco por cada entrada válida, con su sonido y su objeto en el juego.
 4. Genera automáticamente el resource pack `MyDisks Generated` en `.minecraft/resourcepacks/`. Contiene los sonidos, las texturas de portada y las traducciones.
@@ -109,6 +109,15 @@ Los discos aparecen en la pestaña **MyDisks** del inventario creativo y se pued
 - ¿Has reiniciado Minecraft después de crear o cambiar el disco?
 - ¿La carpeta del disco está directamente dentro de `config/mydisks/discs/`?
 - ¿`disc.json` y el audio están dentro de esa carpeta, no en una subcarpeta?
+
+## Copyright y responsabilidad
+
+- MyDisks es un mod que **no incluye música con copyright de terceros**. Los discos predeterminados (`noemtreuenaldiari` y `mebegutelcervell`) son obras de Lluqueet, que tiene derecho a distribuirlas.
+- **Cada persona que añada discos es responsable de la música que use.** Solo debes usar audio que hayas creado tú o sobre el que tengas licencia o permiso para usar y distribuir, por ejemplo música con licencia Creative Commons o de dominio público.
+- Los autores de MyDisks **no se hacen responsables** del contenido que los usuarios añadan a la carpeta `config/mydisks/discs/`, ni de las consecuencias de usar música sin derechos.
+- Si compartes un disco con otras personas (por ejemplo, en un servidor o en una descarga), asegúrate de tener derecho a hacerlo.
+
+Este texto es informativo y no constituye asesoramiento legal.
 
 ## Compilación
 

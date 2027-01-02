@@ -21,7 +21,7 @@ import static com.mydisks.MyDisks.LOGGER;
  */
 public final class DefaultDiscs {
     private static final String RESOURCE_ROOT = "/mydisks_defaults/";
-    private static final String[] DISC_IDS = {"noemtreuenaldiari"};
+    private static final String[] DISC_IDS = {"noemtreuenaldiari", "mebegutelcervell"};
     private static final Gson GSON = new Gson();
 
     private DefaultDiscs() {
