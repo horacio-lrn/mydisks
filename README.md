@@ -83,10 +83,11 @@ Si un audio no es un OGG válido, la carpeta del disco se omite por completo.
 
 ## Qué hace el mod al arrancar
 
-1. Lee todas las carpetas de `config/mydisks/discs/` y valida cada `disc.json`.
-2. Registra un disco por cada entrada válida, con su sonido y su objeto en el juego.
-3. Genera automáticamente el resource pack `MyDisks Generated` en `.minecraft/resourcepacks/`. Contiene los sonidos, las texturas de portada y las traducciones.
-4. Activa ese resource pack y recarga los recursos.
+1. Si no existen, crea tres discos de ejemplo en `config/mydisks/discs/`: `amanecer`, `ritmo_pixel` y `noche_estrellada`. Son melodías sintéticas originales, pensadas para probar el mod. Si una carpeta ya existe, no se toca; si la borras, se vuelve a crear al arrancar.
+2. Lee todas las carpetas de `config/mydisks/discs/` y valida cada `disc.json`.
+3. Registra un disco por cada entrada válida, con su sonido y su objeto en el juego.
+4. Genera automáticamente el resource pack `MyDisks Generated` en `.minecraft/resourcepacks/`. Contiene los sonidos, las texturas de portada y las traducciones.
+5. Activa ese resource pack y recarga los recursos.
 
 No edites la carpeta `MyDisks Generated`: se borra y se vuelve a crear en cada inicio.
 
