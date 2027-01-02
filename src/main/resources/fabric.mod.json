@@ -7,7 +7,10 @@
   "authors": [
     "horacio-lrn"
   ],
-  "license": "CC0-1.0",
+  "license": "MIT",
+  "contributors": {
+    "Lluqueet": "Music of the default discs"
+  },
   "environment": "*",
   "entrypoints": {
     "main": [

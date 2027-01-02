@@ -133,6 +133,8 @@ El paquete se genera siempre en `.minecraft/resourcepacks/MyDisks Generated`, ta
 
 ## Copyright y responsabilidad
 
+- **Código:** licencia MIT (ver `LICENSE`). Autor: horacio-lrn.
+- **Música de los discos predeterminados:** Lluqueet. Se distribuye con permiso de su autor y no está cubierta por la licencia MIT.
 - MyDisks es un mod que **no incluye música con copyright de terceros**. Los discos predeterminados (`noemtreuenaldiari` y `mebegutelcervell`) son obras de Lluqueet, que tiene derecho a distribuirlas.
 - **Cada persona que añada discos es responsable de la música que use.** Solo debes usar audio que hayas creado tú o sobre el que tengas licencia o permiso para usar y distribuir, por ejemplo música con licencia Creative Commons o de dominio público.
 - Los autores de MyDisks **no se hacen responsables** del contenido que los usuarios añadan a la carpeta `config/mydisks/discs/`, ni de las consecuencias de usar música sin derechos.
