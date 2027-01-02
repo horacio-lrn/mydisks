@@ -110,6 +110,27 @@ Los discos aparecen en la pestaña **MyDisks** del inventario creativo y se pued
 - ¿La carpeta del disco está directamente dentro de `config/mydisks/discs/`?
 - ¿`disc.json` y el audio están dentro de esa carpeta, no en una subcarpeta?
 
+## Configuración
+
+El archivo `config/mydisks/config.json` controla si MyDisks activa su paquete de recursos:
+
+```json
+{
+  "enable_resource_pack": true
+}
+```
+
+- **La primera vez** que arranca el juego, MyDisks pregunta si quieres activar el paquete de recursos. Tu respuesta se guarda en este archivo y no vuelve a preguntar.
+- **`true`**: el paquete se activa automáticamente al arrancar.
+- **`false`**: el paquete se genera, pero no se activa. Para usarlo, actívalo a mano en *Opciones > Paquetes de recursos*.
+
+El paquete se genera siempre en `.minecraft/resourcepacks/MyDisks Generated`, tanto si lo activas como si no. Sin él, los discos no tienen portada ni suenan.
+
+## Estado de las pruebas
+
+- Probado en un perfil de Minecraft 1.16.5 con Fabric Loader y Fabric API 0.42.0+1.16, en un solo jugador.
+- **No probado en multijugador ni en servidores dedicados.** Si lo usas en un servidor, el paquete de recursos debe estar activo en el cliente de cada jugador para que los discos tengan portada y sonido.
+
 ## Copyright y responsabilidad
 
 - MyDisks es un mod que **no incluye música con copyright de terceros**. Los discos predeterminados (`noemtreuenaldiari` y `mebegutelcervell`) son obras de Lluqueet, que tiene derecho a distribuirlas.
