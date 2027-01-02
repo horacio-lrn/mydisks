@@ -7,7 +7,9 @@ import com.google.gson.JsonObject;
 import com.mydisks.DiscLoader;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.ConfirmScreen;
 import net.minecraft.resource.ResourcePackManager;
+import net.minecraft.text.LiteralText;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -50,7 +52,29 @@ public final class ResourcePackGenerator {
             LOGGER.error("Could not generate the MyDisks resource pack in {}", packRoot, e);
             return;
         }
-        enable(client);
+        Boolean choice = PackConfig.readEnabled();
+        if (choice == null) {
+            client.openScreen(new ConfirmScreen(
+                    yes -> {
+                        PackConfig.writeEnabled(yes);
+                        if (yes) {
+                            enable(client);
+                        } else {
+                            LOGGER.info("MyDisks resource pack left disabled by the player");
+                        }
+                    },
+                    new LiteralText("MyDisks"),
+                    new LiteralText("MyDisks necesita activar su paquete de recursos para que los discos tengan portada y suenen. "
+                            + "¿Quieres activarlo ahora? Puedes cambiar esta elección en config/mydisks/config.json."),
+                    new LiteralText("Activar"),
+                    new LiteralText("No, lo haré yo")));
+            return;
+        }
+        if (choice) {
+            enable(client);
+        } else {
+            LOGGER.info("MyDisks resource pack not enabled (enable_resource_pack is false in config/mydisks/config.json)");
+        }
     }
 
     static void generate(Path root, List<DiscLoader.LoadedDisc> discs) throws IOException {
