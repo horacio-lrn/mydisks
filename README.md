@@ -1,7 +1,15 @@
+<p align="center">
+  <img src="docs/logo.png" alt="MyDisks logo" width="200">
+</p>
+
 # MyDisks
 
 A Minecraft 1.16.5 Fabric mod that adds custom music discs.
 Each disc is a folder with a `disc.json` file, an `.ogg` audio file and, optionally, a `.png` cover.
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="MyDisks discs in the creative inventory and a jukebox in game" width="720">
+</p>
 
 ## Installation
 
