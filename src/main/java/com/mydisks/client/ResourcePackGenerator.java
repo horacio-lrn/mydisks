@@ -7,12 +7,14 @@ import com.google.gson.JsonObject;
 import com.mydisks.DiscLoader;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.resource.ResourcePackManager;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
@@ -113,14 +115,24 @@ public final class ResourcePackGenerator {
         return entry;
     }
 
+    /**
+     * Minecraft loads packs from its ResourcePackManager, not from the options
+     * list. The pack was created after the manager scanned the folder, so scan
+     * again, enable it in the manager, then store the same list in the options.
+     */
     private static void enable(MinecraftClient client) {
-        List<String> packs = client.options.resourcePacks;
-        if (!packs.contains(ENABLED_ENTRY)) {
-            packs.add(ENABLED_ENTRY);
+        ResourcePackManager manager = client.getResourcePackManager();
+        manager.scanPacks();
+        List<String> enabled = new ArrayList<>(manager.getEnabledNames());
+        if (!enabled.contains(ENABLED_ENTRY)) {
+            enabled.add(ENABLED_ENTRY);
         }
+        manager.setEnabledProfiles(enabled);
+        client.options.resourcePacks.clear();
+        client.options.resourcePacks.addAll(enabled);
         client.options.write();
         client.reloadResources();
-        LOGGER.info("MyDisks resource pack enabled and resources reloaded");
+        LOGGER.info("MyDisks resource pack enabled in the manager and resources reloaded");
     }
 
     private static void writeJson(Path file, Object json) throws IOException {
