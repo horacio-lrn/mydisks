@@ -86,7 +86,6 @@ public final class ResourcePackGenerator {
     }
 
     static void generate(Path root, List<DiscLoader.LoadedDisc> discs) throws IOException {
-        deleteTree(root);
         Path assets = root.resolve("assets").resolve(MOD_ID);
 
         writeJson(root.resolve("pack.mcmeta"), packMeta());
@@ -156,9 +155,11 @@ public final class ResourcePackGenerator {
         ResourcePackManager manager = client.getResourcePackManager();
         manager.scanPacks();
         List<String> enabled = new ArrayList<>(manager.getEnabledNames());
-        if (!enabled.contains(ENABLED_ENTRY)) {
-            enabled.add(ENABLED_ENTRY);
+        if (enabled.contains(ENABLED_ENTRY)) {
+            LOGGER.info("MyDisks resource pack already enabled, no reload needed");
+            return;
         }
+        enabled.add(ENABLED_ENTRY);
         manager.setEnabledProfiles(enabled);
         client.options.resourcePacks.clear();
         client.options.resourcePacks.addAll(enabled);
